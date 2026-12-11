@@ -50,7 +50,7 @@
 }
 
 * { box-sizing:border-box; }
-html { scroll-behavior:smooth; scroll-padding-top:90px; }
+html { scroll-behavior:smooth; scroll-padding-top:126px; }
 html, body { overflow-x:clip; }
 body { margin:0; font-family:var(--f-body); font-size:16px; background:var(--bg); color:var(--ink); line-height:1.7; transition:background .4s; }
 body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:41; background:var(--glass); }
@@ -74,7 +74,7 @@ button { font:inherit; color:inherit; }
 #progress { position:fixed; top:0; left:0; height:4px; width:100%; background:linear-gradient(90deg,var(--berry),var(--caramel)); transform:scaleX(0); transform-origin:left; z-index:60; }
 header { position:sticky; top:env(safe-area-inset-top,0px); z-index:40; background:var(--glass); backdrop-filter:blur(16px) saturate(1.3); -webkit-backdrop-filter:blur(16px) saturate(1.3); transition:box-shadow .4s var(--ease); }
 header.scrolled { box-shadow:0 10px 30px -16px var(--shade); }
-.nav { display:flex; align-items:center; justify-content:space-between; gap:14px; padding-block:10px; transition:padding .4s var(--ease); }
+.nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; padding-block:10px; transition:padding .4s var(--ease); }
 header.scrolled .nav { padding-block:6px; }
 .brand { display:flex; align-items:center; gap:10px; text-decoration:none; }
 .brand img { width:50px; height:50px; object-fit:contain; transition:transform .6s var(--spring), width .4s var(--ease), height .4s var(--ease); }
@@ -82,8 +82,8 @@ header.scrolled .brand img { width:40px; height:40px; }
 .brand:hover img { transform:rotate(-12deg) scale(1.12); }
 .brand b { font-family:var(--f-display); font-size:1.25rem; color:var(--choc); line-height:1; display:block; }
 .brand small { display:block; font-family:var(--f-num); font-size:.62rem; letter-spacing:.24em; color:var(--muted); margin-top:4px; }
-nav.links { display:flex; gap:4px; }
-nav.links a { text-decoration:none; padding:7px 14px; border-radius:999px; font-weight:500; font-size:.95rem; position:relative; transition:color .25s; }
+nav.links { order:3; flex:1 0 100%; min-width:0; display:flex; justify-content:center; gap:4px; border-top:1px solid var(--line); padding-top:6px; }
+nav.links a { text-decoration:none; padding:6px clamp(8px,1.2vw,14px); border-radius:999px; font-weight:500; font-size:.92rem; position:relative; transition:color .25s; white-space:nowrap; }
 nav.links a::after { content:""; position:absolute; left:50%; bottom:3px; width:6px; height:6px; border-radius:50%; background:var(--berry); transform:translateX(-50%) scale(0); transition:transform .35s var(--spring); }
 nav.links a:hover { color:var(--berry); }
 nav.links a:hover::after, nav.links a.active::after { transform:translateX(-50%) scale(1); }
@@ -412,7 +412,9 @@ footer img { width:190px; margin:0 auto 10px; }
 .emo { position:absolute; left:0; top:0; line-height:1; will-change:transform,opacity; user-select:none; }
 
 @media (max-width:900px) {
-  nav.links { display:none; }
+  nav.links { justify-content:flex-start; overflow-x:auto; scrollbar-width:none; }
+  nav.links::-webkit-scrollbar { display:none; }
+  nav.links a { flex:none; }
   .hero-grid, .story { grid-template-columns:1fr; }
   .stage { order:-1; max-width:400px; }
   .hero-copy { text-align:center; }
@@ -646,19 +648,18 @@ main.swap { animation:swapIn .5s var(--ease); }
 
 <header id="siteHeader">
   <div class="wrap nav">
-    <a href="#top" class="brand">
+    <a href="#hero" class="brand">
       <img src="images/appicon.png" alt="Story of Bakery">
       <span><b>Story of Bakery</b><small>BAKED WITH LOVE</small></span>
     </a>
-    <nav class="links">
+    <nav class="links" aria-label="Section pages">
       <a href="#remind" data-i18n="nav.remind">เตือนวันสำคัญ</a>
       <a href="#promo" data-i18n="nav.promo">โปรถาด</a>
-      <a href="#menu" data-i18n="nav.menu">เมนู</a>
-      <a href="#story" data-i18n="nav.story">เรื่องของเรา</a>
       <a href="#gifts" data-i18n="nav.gifts">ดอกไม้ & มงกุฎ</a>
+      <a href="#new" data-i18n="nav.menu">เมนู</a>
+      <a href="#story" data-i18n="nav.story">เรื่องของเรา</a>
       <a href="#reviews" data-i18n="nav.reviews">รีวิว</a>
       <a href="#how" data-i18n="nav.how">วิธีสั่ง</a>
-      <a href="#contact" data-i18n="nav.contact">ติดต่อ</a>
     </nav>
     <div class="nav-right">
       <div class="lang" id="langSwitch" role="group" aria-label="Language">
@@ -672,6 +673,7 @@ main.swap { animation:swapIn .5s var(--ease); }
 </header>
 
 <main id="top">
+  <div class="page-panel" id="page-reminders" data-page-panel>
   <div class="hero gingham" id="hero">
     <canvas id="sprinkles" aria-hidden="true"></canvas>
     <div class="awning" aria-hidden="true"></div>
@@ -769,6 +771,8 @@ main.swap { animation:swapIn .5s var(--ease); }
     </div>
   </section>
 
+  </div>
+  <div class="page-panel" id="page-deals" data-page-panel hidden>
   <section id="promo" class="promo">
     <div class="wrap">
       <div class="promo-board reveal">
@@ -802,6 +806,8 @@ main.swap { animation:swapIn .5s var(--ease); }
     </div>
   </section>
 
+  </div>
+  <div class="page-panel" id="page-gifts" data-page-panel hidden>
   <section id="gifts" class="giftsec">
     <div class="wrap">
       <div class="head reveal">
@@ -849,6 +855,8 @@ main.swap { animation:swapIn .5s var(--ease); }
     </div>
   </section>
 
+  </div>
+  <div class="page-panel" id="page-menu" data-page-panel hidden>
   <section id="new" class="newsec">
     <div class="wrap">
       <div class="head reveal">
@@ -898,6 +906,8 @@ main.swap { animation:swapIn .5s var(--ease); }
     </div>
   </section>
 
+  </div>
+  <div class="page-panel" id="page-story" data-page-panel hidden>
   <section id="story" class="story-band gingham">
     <div class="wrap story">
       <div class="polaroids reveal">
@@ -933,6 +943,8 @@ main.swap { animation:swapIn .5s var(--ease); }
     </div>
   </section>
 
+  </div>
+  <div class="page-panel" id="page-reviews" data-page-panel hidden>
   <section id="reviews" class="reviews gingham">
     <div class="wrap">
       <div class="head reveal">
@@ -973,7 +985,8 @@ main.swap { animation:swapIn .5s var(--ease); }
     </div>
   </section>
 
-
+  </div>
+  <div class="page-panel" id="page-order" data-page-panel hidden>
   <section id="how" style="padding-top:30px">
     <div class="wrap">
       <div class="head reveal">
@@ -1031,6 +1044,7 @@ main.swap { animation:swapIn .5s var(--ease); }
       </div>
     </div>
   </section>
+  </div>
 </main>
 
 <footer>
@@ -1803,6 +1817,40 @@ const pathLen = maskPath.getTotalLength();
 maskPath.style.strokeDasharray = pathLen; maskPath.style.strokeDashoffset = pathLen;
 const navLinks = [...document.querySelectorAll("nav.links a")];
 const sections = navLinks.map(a => document.querySelector(a.getAttribute("href")));
+const pagePanels = [...document.querySelectorAll("[data-page-panel]")];
+const initialTarget = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+const initialPanel = initialTarget?.closest("[data-page-panel]");
+function showPanel(panel) {
+  if (!panel) return;
+  pagePanels.forEach(p => { p.hidden = p !== panel; });
+}
+if (initialPanel) showPanel(initialPanel);
+
+document.addEventListener("click", e => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link) return;
+  const hash = link.getAttribute("href").slice(1);
+  const target = document.getElementById(decodeURIComponent(hash));
+  const panel = target?.closest("[data-page-panel]");
+  if (!target || !panel) return;
+  e.preventDefault();
+  showPanel(panel);
+  if (location.hash !== `#${hash}`) history.pushState(null, "", `#${hash}`);
+  requestAnimationFrame(() => {
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    onScroll();
+  });
+});
+
+function restorePanelFromHash() {
+  const hash = location.hash.slice(1);
+  const target = hash ? document.getElementById(decodeURIComponent(hash)) : null;
+  const panel = target?.closest("[data-page-panel]");
+  if (!target || !panel) return;
+  showPanel(panel);
+  requestAnimationFrame(() => target.scrollIntoView({ behavior: "auto", block: "start" }));
+}
+addEventListener("popstate", restorePanelFromHash);
 let ticking = false;
 function onScroll() {
   const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
@@ -1811,7 +1859,15 @@ function onScroll() {
   const sr = $("how").getBoundingClientRect();
   const k = Math.max(0, Math.min(1, (innerHeight*.85 - sr.top) / (innerHeight*.6)));
   maskPath.style.strokeDashoffset = reduce ? 0 : pathLen * (1 - k);
-  let cur = -1; sections.forEach((s,i) => { if (s && !s.hidden && s.getBoundingClientRect().top < innerHeight*.4) cur = i; });
+  let cur = -1;
+  sections.forEach((s,i) => {
+    if (!s || s.closest("[data-page-panel]")?.hidden) return;
+    if (s.getBoundingClientRect().top < innerHeight*.4) cur = i;
+  });
+  if (cur < 0) {
+    const activePanel = pagePanels.find(p => !p.hidden);
+    cur = sections.findIndex(s => s?.closest("[data-page-panel]") === activePanel);
+  }
   navLinks.forEach((a,i) => a.classList.toggle("active", i === cur));
   ticking = false;
 }
@@ -1839,10 +1895,11 @@ if (tickCountdown()) setInterval(tickCountdown, 1000);
 if (!promoOn()) navLinks.forEach(a => { if (a.getAttribute("href") === "#promo") a.hidden = true; });
 document.fonts && document.fonts.ready.then(movePill);
 document.querySelectorAll(".reveal").forEach(el => {
-  if (!reduce && el.getBoundingClientRect().top > innerHeight) el.classList.add("pre");
+  if (!reduce && (el.getBoundingClientRect().top > innerHeight || el.closest("[data-page-panel][hidden]"))) el.classList.add("pre");
   io.observe(el);
 });
 document.querySelectorAll(".stats [data-count]").forEach(el => countIo.observe(el));
+if (initialTarget && initialPanel) requestAnimationFrame(() => initialTarget.scrollIntoView({ behavior:"auto", block:"start" }));
 
 /* ---------- important-day reminders ---------- */
 (function () {
